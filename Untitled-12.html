@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weather App</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 20px;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 5px;
+    }
+
+    #result {
+      margin-top: 15px;
+      padding: 10px;
+      background: #f2f2f2;
+      white-space: pre-wrap;
+    }
+
+    footer {
+      margin-top: 30px;
+      text-align: center;
+      padding: 10px;
+      background: #eee;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Weather App</h2>
+
+  <input type="text" id="city" placeholder="Enter city name">
+  <button onclick="getWeather()">Get Weather</button>
+
+  <div id="result">Enter a city to see weather...</div>
+
+  <footer>
+    <p>Name: NITHISHNARAYANAN C | Roll No: 714025104181</p>
+  </footer>
+
+  <script>
+    async function getWeather() {
+      const city = document.getElementById("city").value;
+      const result = document.getElementById("result");
+
+      if (city === "") {
+        result.textContent = "Please enter a city name";
+        return;
+      }
+
+      try {
+        result.textContent = "Loading...";
+
+        const apiKey = "YOUR_API_KEY"; // replace this
+        const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+          throw new Error("City not found or API error");
+        }
+
+        const data = await response.json();
+
+        result.textContent =
+          "City: " + data.name + "\n" +
+          "Temperature: " + data.main.temp + " °C";
+
+      } catch (error) {
+        result.textContent = "Error: " + error.message;
+      }
+    }
+  </script>
+
+</body>
+</html>
